@@ -2,7 +2,7 @@
 title = "The 1904 Mohegan-Pequot glossary, retypeset"
 description = "Prince and Speck's 1904 'Glossary of the Mohegan-Pequot Language' is one of the densest records of a founders' language — a new born-digital edition of the whole article, retypeset, proofed against the original scans, and published with its full PDF."
 date = 2026-12-17T00:00:00Z
-draft = true
+draft = false
 authors = ["Brothertown Language"]
 
 [taxonomies]
