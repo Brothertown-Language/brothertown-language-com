@@ -17,7 +17,7 @@ The spec of record is issue `brothertown-language-com#1`.
 | `ZOLA_VERSION` | The single Zola version of record (`v0.23.6`). |
 | `build.sh` | Build entry: downloads exactly the pinned Zola release and builds to `public/`. |
 | `wrangler.jsonc` | Assets-only deployment manifest for Cloudflare Workers Static Assets: no Worker script, no bindings — the built `public/` is the deploy unit. |
-| `sass/abridge.scss` | The site's theme-tuning override (abridge's `COPY-TO-ROOT-SASS` pattern): palette and mode parameters in one file. |
+| `sass/abridge.scss` | The site's theme-tuning override (abridge's `COPY-TO-ROOT-SASS` pattern): palette, mode, and typeface-of-record font parameters in one file (font registration partials live in `sass/fonts/`). |
 | `themes/abridge` | The vendored theme — plain tracked files, never a submodule (provenance below). |
 | `content/` | Site content: home, about, blog. |
 
@@ -106,8 +106,10 @@ Run after any tooling, config, theme, or site-structure change:
    files (`search_index.en.json`, `elasticlunr.min.js`); the taxonomy
    landings (`categories/`, `tags/`, `authors/`); the compiled Sass output
    (`abridge.css` and the syntax-color stylesheets); the theme's static
-   files; the repo's static/image assets. Anything outside these classes is
-   investigated before merge.
+   files; the repo's static/image assets; the typeface-of-record font
+   assets (`fonts/` — the 12 vendored face files + license records copied
+   from `static/fonts/`, issue `brothertown-language-com#34`). Anything
+   outside these classes is investigated before merge.
 4. **Switcher consistency** — `sass/abridge.scss`'s `$switcherDefault` and
    `zola.toml` `[extra]` `js_switcher_default` carry the same value (theme
    contract: the no-JS fallback and the JS switcher must agree).
@@ -266,6 +268,42 @@ AGENTS.md):
   re-verify the build and switcher gates, and re-record the revision and date
   here. Never vendor via git submodule; `themes/` files are plain tracked
   files.
+
+## Vendored font provenance (issue `brothertown-language-com#34`, recorded 2026-12-17)
+
+- **Font set of record** (family record: `snea-phonetics#274` R-1) and its
+  rendered role mapping:
+  - **Charis SIL** — the Roman face: body prose and general text (`--ff`
+    leads it; the theme's `fontExt-Main` mechanism, `with()` parameter in
+    `sass/abridge.scss`).
+  - **Andika** — the Sans face: headings (`h1`–`h6`) and the site navigation
+    menu (`header nav`, `main nav` site-level rule in `sass/abridge.scss`).
+  - **DejaVu Sans Mono** — the Typewriter face: the theme's existing
+    `pre, code, kbd, samp, tt, var` rule (`--fm` leads it; `fontExt-Code`).
+- **Vendored inventory:** 12 face files + 3 license records under
+  `static/fonts/{charis,andika,dejavu-mono}/`, all byte-exact copies made
+  2026-12-17 from the machine's apt package state (sourcing directive of
+  record: "copy from the filesystem or from apt packages"):
+  `fonts-sil-charis 6.200-1` (`/usr/share/fonts-sil-charis/woff2/`,
+  woff2), `fonts-sil-andika 6.200-1` (`/usr/share/fonts-sil-andika/woff2/`,
+  woff2), `fonts-dejavu-mono 2.37-8build1`
+  (`/usr/share/fonts/truetype/dejavu/`, TTF — upstream 2.37 packages are
+  TTF-only, no conversion performed). Served copy paths for the license
+  records: `/usr/share/doc/fonts-{sil-charis,sil-andika,dejavu-mono}/copyright`.
+- **Licenses of record:** Charis SIL and Andika — SIL Open Font License 1.1
+  with Reserved Font Names (OFL-1.1-RFN); the family names are used as-is in
+  the `@font-face` rules, which the RFN terms permit (the restriction bans
+  renaming, not original-name usage — a later "rename for caution" edit is
+  misdiagnosis). DejaVu Sans Mono — Bitstream Vera + public domain. The
+  embedded-text `copyright` file copies are the vendored license records.
+- **Preload wiring of record:** `zola.toml` `[extra]` `fonts` carries exactly
+  the two woff2 regular faces (CharisSIL-Regular, Andika-Regular); the TTF
+  mono faces are excluded (the theme's local preload contract hard-codes
+  `type="font/woff2"` — a TTF entry is a dead preload).
+- **Upgrade note:** upstream exists at 7.000 (Charis SIL renamed "Charis";
+  expanded 8-face sets incl. new Medium/SemiBold weights). The recorded
+  baseline is the 6.200 family identity; a future adoption of 7.000 rides
+  its own issue — not part of the recorded set of record.
 
 ## Blog images — crop, zoom, and front-fold layout (recorded 2026-10-27)
 

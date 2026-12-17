@@ -1,0 +1,28 @@
+// Charis SIL — the Roman (body/reading) face of record.
+// Issue brothertown-language-com#34: family record (snea-phonetics#274 R-1);
+// vendored byte-exact woff2 (OFL-1.1-RFN license, static/fonts/charis/copyright).
+// Partial pattern: themes/abridge/sass/fonts/_Roboto.scss (theme files untouched).
+@font-face {
+    font-family: "Charis SIL";
+    src: url("fonts/charis/CharisSIL-Regular.woff2");
+    font-display: swap;
+}
+@font-face {
+    font-family: "Charis SIL";
+    src: url("fonts/charis/CharisSIL-Italic.woff2");
+    font-style: italic;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Charis SIL";
+    src: url("fonts/charis/CharisSIL-Bold.woff2");
+    font-weight: bold;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Charis SIL";
+    src: url("fonts/charis/CharisSIL-BoldItalic.woff2");
+    font-style: italic;
+    font-weight: bold;
+    font-display: swap;
+}

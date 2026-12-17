@@ -92,3 +92,12 @@ js_switcher_default = "dark"
 
 search_library = "elasticlunr"
 stylesheets = ["abridge.css"]
+
+# Typeface-of-record font preloads (issue brothertown-language-com#34): the
+# two above-the-fold woff2 regular faces. The theme's local preload contract
+# (templates/partials/head.html) hard-codes type="font/woff2" — TTF entries
+# (DejaVu Sans Mono) stay out of this array.
+fonts = [
+    {url = "fonts/charis/CharisSIL-Regular.woff2"},
+    {url = "fonts/andika/Andika-Regular.woff2"},
+]

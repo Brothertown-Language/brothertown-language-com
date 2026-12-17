@@ -1,0 +1,29 @@
+// Andika — the Sans face of record; rendered role: headings (h1–h6) and the
+// site navigation menu (issue brothertown-language-com#34; family record
+// snea-phonetics#274 R-1). Vendored byte-exact woff2 (OFL-1.1-RFN license,
+// static/fonts/andika/copyright).
+// Partial pattern: themes/abridge/sass/fonts/_Roboto.scss (theme files untouched).
+@font-face {
+    font-family: "Andika";
+    src: url("fonts/andika/Andika-Regular.woff2");
+    font-display: swap;
+}
+@font-face {
+    font-family: "Andika";
+    src: url("fonts/andika/Andika-Italic.woff2");
+    font-style: italic;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Andika";
+    src: url("fonts/andika/Andika-Bold.woff2");
+    font-weight: bold;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Andika";
+    src: url("fonts/andika/Andika-BoldItalic.woff2");
+    font-style: italic;
+    font-weight: bold;
+    font-display: swap;
+}
