@@ -118,6 +118,5 @@ With respect,
 ### Comment on Mastodon
 
 You can comment on this post via Mastodon:
-[View on Mastodon](MASTODON_THREAD_URL)
+[View on Mastodon](https://mastodon.social/@michaelconrad/117803494075234020)
 
-<!-- MASTODON_THREAD_URL and the widget anchor: to be set to the actual thread at publish time. -->
