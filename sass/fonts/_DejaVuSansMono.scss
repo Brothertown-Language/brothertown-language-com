@@ -1,0 +1,31 @@
+// DejaVu Sans Mono — the Typewriter (mono) face of record; resolved by the
+// theme's existing pre/code/kbd/samp/tt/var rule via --fm (issue
+// brothertown-language-com#34; family record snea-phonetics#274 R-1).
+// Vendored byte-exact TTF — upstream 2.37 packages are TTF-only
+// (Bitstream Vera license, static/fonts/dejavu-mono/copyright); not in the
+// preload array (theme preload contract hard-codes type="font/woff2").
+// Partial pattern: themes/abridge/sass/fonts/_Roboto.scss (theme files untouched).
+@font-face {
+    font-family: "DejaVu Sans Mono";
+    src: url("fonts/dejavu-mono/DejaVuSansMono.ttf") format("truetype");
+    font-display: swap;
+}
+@font-face {
+    font-family: "DejaVu Sans Mono";
+    src: url("fonts/dejavu-mono/DejaVuSansMono-Oblique.ttf") format("truetype");
+    font-style: oblique;
+    font-display: swap;
+}
+@font-face {
+    font-family: "DejaVu Sans Mono";
+    src: url("fonts/dejavu-mono/DejaVuSansMono-Bold.ttf") format("truetype");
+    font-weight: bold;
+    font-display: swap;
+}
+@font-face {
+    font-family: "DejaVu Sans Mono";
+    src: url("fonts/dejavu-mono/DejaVuSansMono-BoldOblique.ttf") format("truetype");
+    font-style: oblique;
+    font-weight: bold;
+    font-display: swap;
+}

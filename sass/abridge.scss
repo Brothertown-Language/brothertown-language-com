@@ -4,6 +4,15 @@
 // SPDX-FileCopyrightText: 2026 Brothertown Language
 // SPDX-License-Identifier: MIT
 
+// ─── Typeface-of-record font registration (issue brothertown-language-com#34) ───
+// Sanctioned seam: site-level @font-face partials following the theme's
+// sass/fonts/ partial pattern; theme files stay byte-unchanged. The faces:
+// Roman Charis SIL · Sans Andika · Typewriter DejaVu Sans Mono
+// (family record snea-phonetics#274 R-1).
+@use "fonts/CharisSIL";
+@use "fonts/Andika";
+@use "fonts/DejaVuSansMono";
+
 // ─── Palette of record: Brothertown-derived light/dark pair ──────────────────
 // Issue brothertown-language-com#16; the spec's mapping tables are the palette
 // of record. Anchors extracted live 2026-10-26 from the Brothertown Indian
@@ -83,6 +92,13 @@
   $a4: #00423c,  // logo — deep teal: visited links
   $cg: #0f8176,  // favicon — Tribe Icon badge fill: ins/success (≥4.5:1 on $c1)
   $cr: #cd4335   // BI site CSS — stylesheet red: del/errors (≥4.5:1 on $c1)
+
+  ,// ─── Typeface-of-record stacks (issue brothertown-language-com#34) ───────────
+  // The theme's font-prepend mechanism ($fontExt-* with null $findFont-*)
+  // leads `--ff` with "Charis SIL" and `--fm` with "DejaVu Sans Mono"
+  // (font families registered above via the site's font partials).
+  $fontExt-Main: ("Charis SIL",), // Roman face of record: body prose first
+  $fontExt-Code: ("DejaVu Sans Mono",) // Typewriter face of record: mono rule first
 );
 /* Floated post image (imgfloat shortcode): floats the image left at ~25%
    width so body text wraps beside it, mirroring the source post's layout. */
@@ -107,6 +123,16 @@
    its own line below the image — an inline legend flows up beside the
    image's bottom edge (observed 2026-10-27). */
 .imgfloat em { display: block; }
+/* Typeface-of-record role mapping (issue brothertown-language-com#34): the
+   Sans face of record, Andika (registered via the site's font partials),
+   resolves first for headings (h1–h6) and the site navigation menu; the body
+   stack (var(--ff), now leading Charis SIL) is the fallback. The quill
+   ornament below is font-independent (SVG mask) and is not touched. */
+h1, h2, h3, h4, h5, h6,
+header nav,
+main nav {
+  font-family: "Andika", var(--ff);
+}
 /* Static site-wide title ornament (SOP rule, 2026-10-27): a quill before
    every article title (post h1, front-fold list h2). Decorative and
    content-free by design — per-article glyph selection was considered and
