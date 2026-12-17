@@ -307,6 +307,13 @@ AGENTS.md):
 
 ## Blog images — crop, zoom, and front-fold layout (recorded 2026-10-27)
 
+**Every published blog entry carries a picture** (developer ruling,
+2026-12-17): a featured or inline image is part of the entry's required
+form — a text-only article is incomplete, and the PR review gate checks
+for it as a content rule. The image lives in the post folder (or
+`static/images/`), follows this section's crop/credit rules, and carries a
+`featured_image`/inline reference that resolves.
+
 In scope for every blog article going forward (developer instruction,
 2026-10-27, during the issue #23 review): blog images may be **cropped and
 zoomed** for layout fit. The rules:
