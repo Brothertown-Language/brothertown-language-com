@@ -3,7 +3,7 @@ images:
     page_identified: home page (blog list "Brothertown Community Language Initiative" with map thumbnail, byline, "..more"); dominant background very dark charcoal (~#1e2427), heading/site-title/nav aqua-teal (~#52b2a6), body text light gray (~#e1e7ec), footer links (About/Sitemap/Zola/Abridge) aqua-teal, orange RSS icon
     mode_matches_expected: yes — dark ground + aqua-teal headings/brand with light-gray body matches the dark palette of record
     legibility: all text readable; high contrast throughout
-    anomalies: none structural. Note: the byline/tag link run ("Brothertown Language January 28, 2026 [Brothertown Language] #Brothertown #Language Revitalization #SNEA #Community") renders pale gray/near-white rather than the aqua link color used elsewhere (nav/footer) — readable, but not the expected #52b2a6 link tone for that mode
+    anomalies: 'none structural. Note: the byline/tag link run ("Brothertown Language January 28, 2026 [Brothertown Language] #Brothertown #Language Revitalization #SNEA #Community") renders pale gray/near-white rather than the aqua link color used elsewhere (nav/footer) — readable, but not the expected #52b2a6 link tone for that mode'
   - file: /tmp/opencode/sc16-light-home.png
     page_identified: same home page in light mode; background white (~#ffffff), site title/heading charcoal (~#1e2427), body slate gray (~#545e69), links dark blue-teal (~#006973), search field light gray (~#e1e7ec)
     mode_matches_expected: yes — white ground, charcoal headings, slate body, dark-teal links all match the light palette of record
@@ -18,7 +18,7 @@ images:
     page_identified: same blog post page in dark mode; background very dark charcoal (~#1e2427), headings and site title aqua-teal (~#52b2a6), body light gray (~#e1e7ec)
     mode_matches_expected: yes — matches the dark palette of record
     legibility: all text readable
-    anomalies: none structural. Same observation as the dark home capture: byline/tag link run renders pale gray/white rather than aqua-teal, while heading/footer links are aqua
+    anomalies: 'none structural. Same observation as the dark home capture: byline/tag link run renders pale gray/white rather than aqua-teal, while heading/footer links are aqua'
 sc9_logo_recreation:
   visible: no
   what_you_saw: >-
