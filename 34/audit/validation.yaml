@@ -1,0 +1,18 @@
+# Validation record — brothertown-language-com#34 (YAML)
+spec:
+  - round: 1
+    verdict: PASS
+    findings: zero
+    classes_adjudicated: none
+    proactive_checks:
+      negative_space_negation: yes
+      negative_space_preservation: yes
+      negation_claim_exhaustiveness: yes
+      omission_question: no omission found
+      repo_boundary_scope_containment: yes
+      repo_boundary_home_containment: yes
+    dispatch_note: >-
+      Fresh-context read against the validation standards and the spec
+      structure standard; factual spot-checks corroborated on this machine
+      (site font state, theme mechanics, vendor source paths, coverage, SOP
+      surfaces, store records). Zero findings; no caveat attached.
